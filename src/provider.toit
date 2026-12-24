@@ -40,15 +40,17 @@ class Sensor_
     return sensor_.read-pressure
 
   close -> none:
-    if sensor_:
-      sensor_.close
+    try:
+      // Throws if the sensor doesn't respond anymore.
+      if sensor_: sensor_.close
+    finally:
       sensor_ = null
-    if device_:
-      device_.close
-      device_ = null
-    if i2c_:
-      i2c_.close
-      i2c_ = null
+      if device_:
+        device_.close
+        device_ = null
+      if i2c_:
+        i2c_.close
+        i2c_ = null
 
 /**
 Installs a BMP280 or BME280 sensor.
